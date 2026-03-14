@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今天吃什么 - iPod Edition</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#e8e8e8 0%,#c0c0c0 50%,#a0a0a0 100%);font-family:-apple-system,BlinkMacSystemFont,sans-serif;overflow:hidden}.ipod{width:340px;background:linear-gradient(145deg,#f5f5f5 0%,#e0e0e0 50%,#c8c8c8 100%);border-radius:40px;padding:25px 20px;box-shadow:0 30px 60px rgba(0,0,0,0.3),0 10px 20px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -1px 0 rgba(0,0,0,0.1);position:relative}.ipod::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:8px;background:linear-gradient(180deg,#666,#333);border-radius:4px}.screen{width:100%;height:200px;background:linear-gradient(180deg,#1c1c1c 0%,#0a0a0a 100%);border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 2px 10px rgba(0,0,0,0.8),0 1px 0 rgba(255,255,255,0.1);margin-bottom:20px}.screen::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.05) 0%,transparent 100%);pointer-events:none;z-index:5}.title-bar{background:linear-gradient(180deg,#3a3a3a 0%,#2a2a2a 100%);padding:8px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a1a1a}.title{color:#fff;font-size:14px;font-weight:500;letter-spacing:1px}.filter-tag{background:#4cd964;color:#000;font-size:9px;padding:2px 6px;border-radius:8px;margin-right:8px;display:none}.filter-tag.show{display:inline}.battery{display:flex;align-items:center;gap:3px}.battery-icon{width:20px;height:10px;border:1px solid #666;border-radius:2px;position:relative}.battery-icon::after{content:'';position:absolute;right:-3px;top:2px;width:2px;height:4px;background:#666;border-radius:0 1px 1px 0}.battery-level{width:14px;height:6px;background:#4cd964;border-radius:1px}.content{padding:20px;text-align:center;height:calc(100% - 35px);display:flex;flex-direction:column;justify-content:center}.question{color:#ffd700;font-size:20px;font-weight:600;margin-bottom:15px;text-shadow:0 0 10px rgba(255,215,0,0.5)}.result-name{font-size:22px;font-weight:600;color:#fff;text-shadow:0 0 10px rgba(255,255,255,0.3);margin-bottom:10px}.result-name.spinning{animation:blurText 0.1s infinite}@keyframes blurText{0%{filter:blur(2px);opacity:0.7}100%{filter:blur(4px);opacity:0.5}}.result-info{font-size:11px;color:#fff;line-height:1.6}.result-info span{color:#4cd964}.button-area{display:flex;justify-content:center;align-items:center;gap:20px;padding:15px 0}.side-btn{width:45px;height:45px;background:linear-gradient(145deg,#d8d8d8 0%,#b8b8b8 100%);border-radius:50%;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -1px 0 rgba(0,0,0,0.1);transition:all 0.1s ease;display:flex;justify-content:center;align-items:center}.side-btn:active{transform:scale(0.95)}.side-btn-inner{width:35px;height:35px;background:linear-gradient(145deg,#c8c8c8 0%,#a8a8a8 100%);border-radius:50%;display:flex;justify-content:center;align-items:center}.reset-icon{font-size:18px;color:#555}.main-btn{width:120px;height:120px;background:linear-gradient(145deg,#f0f0f0 0%,#d0d0d0 100%);border-radius:50%;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,0.35),inset 0 2px 0 rgba(255,255,255,0.8),inset 0 -2px 0 rgba(0,0,0,0.1);transition:all 0.1s ease;display:flex;justify-content:center;align-items:center}.main-btn:active{transform:scale(0.95)}.main-btn:disabled{opacity:0.6;cursor:not-allowed}.main-btn-inner{width:95px;height:95px;background:linear-gradient(145deg,#e8e8e8 0%,#c0c0c0 100%);border-radius:50%;box-shadow:inset 0 2px 4px rgba(0,0,0,0.15);display:flex;justify-content:center;align-items:center}.play-icon{width:0;height:0;border-left:28px solid #333;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:4px}.filter-btn{width:45px;height:45px;background:linear-gradient(145deg,#d8d8d8 0%,#b8b8b8 100%);border-radius:50%;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.8),inset 0 -1px 0 rgba(0,0,0,0.1);transition:all 0.1s ease;display:flex;justify-content:center;align-items:center}.filter-btn:active{transform:scale(0.95)}.filter-btn-inner{width:35px;height:35px;background:linear-gradient(145deg,#c8c8c8 0%,#a8a8a8 100%);border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:16px}.filter-popup{position:absolute;bottom:130px;left:50%;transform:translateX(-50%) scale(0.9);background:#fff;border-radius:12px;padding:15px;box-shadow:0 10px 30px rgba(0,0,0,0.3);display:none;z-index:100}.filter-popup.show{display:block;animation:popIn 0.2s ease}@keyframes popIn{from{opacity:0;transform:translateX(-50%) scale(0.9)}to{opacity:1;transform:translateX(-50%) scale(1)}}.filter-popup::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #fff}.filter-option{padding:10px 20px;font-size:14px;color:#333;cursor:pointer;border-radius:8px;transition:background 0.2s;white-space:nowrap}.filter-option:hover{background:#f0f0f0}.filter-option.active{background:#4cd964;color:#fff}.instructions{text-align:center;color:#666;font-size:11px;margin-top:10px}.confetti{position:fixed;width:8px;height:8px;top:-10px;animation:fall linear forwards;border-radius:50%}@keyframes fall{to{transform:translateY(100vh) rotate(720deg)}}.count-tag{font-size:10px;color:#888;margin-left:5px}
+</style>
+</head>
+<body>
+<div class="ipod">
+<div class="screen">
+<div class="title-bar">
+<div class="title"><span class="filter-tag" id="filterTag">全部</span><span id="titleText">今天吃什么</span></div>
+<div class="battery"><div class="battery-icon"><div class="battery-level"></div></div></div>
+</div>
+<div class="content">
+<div class="question" id="question">🤔今天吃什么呢？</div>
+<div class="result-name" id="resultName"></div>
+<div class="result-info" id="resultInfo"></div>
+</div>
+</div>
+<div class="filter-popup" id="filterPopup">
+<div class="filter-option active" data-filter="all" onclick="setFilter('all')">🍽️ 全部</div>
+<div class="filter-option" data-filter="正餐" onclick="setFilter('正餐')">🍲 正餐</div>
+<div class="filter-option" data-filter="小吃" onclick="setFilter('小吃')">🍡 小吃</div>
+<div class="filter-option" data-filter="甜点" onclick="setFilter('甜点')">🍰 甜点</div>
+<div class="filter-option" data-filter="夜酒" onclick="setFilter('夜酒')">🍺 夜酒</div>
+</div>
+<div class="button-area">
+<div class="side-btn" onclick="resetGame();playClickSound()"><div class="side-btn-inner"><div class="reset-icon">↺</div></div></div>
+<div class="main-btn" id="mainBtn" onclick="startSpinning()"><div class="main-btn-inner"><div class="play-icon"></div></div></div>
+<div class="filter-btn" id="filterBtn" onclick="toggleFilter();playClickSound()"><div class="filter-btn-inner">☰</div></div>
+</div>
+<div class="instructions">点击中间按钮开始 · 3秒自动停止 · 左侧重置 · 右侧筛选</div>
+</div>
+<script>
+const allRestaurants = [
+{name:"珮姐老火锅",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"周师兄大刀腰片火锅",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-23:00",la:true},
+{name:"捞王锅物料理",category:"正餐",type:"煲汤锅",area:"江北区",time:"11:00-21:30"},
+{name:"不过如此火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-02:00",la:true},
+{name:"木货街老火锅",category:"正餐",type:"火锅",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"临江门老灶火锅",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-23:00",la:true},
+{name:"刘一手火锅(解放碑店)",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"大龙燚火锅(南坪店)",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-23:00",la:true},
+{name:"渝宗老灶火锅",category:"正餐",type:"火锅",area:"九龙坡区",time:"10:00-22:00",la:true},
+{name:"莽子牛肉",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-21:00",la:true},
+{name:"老来福酸汤兔",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"09:00-21:00"},
+{name:"林中乐辣子鸡",category:"正餐",type:"江湖菜",area:"九龙坡区",time:"10:00-22:00",la:true},
+{name:"马房湾66号江湖菜",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"11:00-22:00",la:true},
+{name:"曾老幺鱼庄",category:"正餐",type:"江湖菜",area:"渝北区",time:"10:00-22:00",la:true},
+{name:"陶然居",category:"正餐",type:"川菜",area:"南岸区",time:"10:00-22:00"},
+{name:"顺风123",category:"正餐",type:"川菜",area:"江北区",time:"10:00-22:00"},
+{name:"重庆味道",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"九锅一堂",category:"正餐",type:"川菜",area:"全市",time:"10:00-21:30",la:true},
+{name:"乡村基",category:"正餐",type:"快餐",area:"全市",time:"07:00-22:00"},
+{name:"李子坝梁山鸡",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-21:00",la:true},
+{name:"一只酸奶牛",category:"小吃",type:"小吃",area:"全市",time:"10:00-22:00"},
+{name:"好又来酸辣粉",category:"小吃",type:"小吃",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"山城小汤圆",category:"小吃",type:"小吃",area:"渝中区",time:"10:00-22:00"},
+{name:"降龙爪爪",category:"小吃",type:"小吃",area:"全市",time:"10:00-23:00",la:true},
+{name:"慕斯雪冰品",category:"小吃",type:"小吃",area:"江北区",time:"10:00-22:00"},
+{name:"花市碗杂面",category:"正餐",type:"小吃",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"胖妹面庄",category:"正餐",type:"小吃",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"十八梯眼镜面",category:"正餐",type:"小吃",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"吴抄手",category:"小吃",type:"小吃",area:"渝中区",time:"07:00-20:00",la:true},
+{name:"小滨楼",category:"小吃",type:"小吃",area:"渝中区",time:"10:00-22:00"},
+{name:"十八梯邓凳面",category:"正餐",type:"小面",area:"渝中区",time:"07:00-20:00",la:true},
+{name:"花市碗杂面(总店)",category:"正餐",type:"小面",area:"渝中区",time:"06:00-15:00",la:true},
+{name:"海关对面",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"雷家老农民面庄",category:"正餐",type:"小面",area:"沙坪坝区",time:"07:00-16:00",la:true},
+{name:"板凳面庄",category:"正餐",type:"小面",area:"渝北区",time:"06:30-15:00",la:true},
+{name:"赵伍面庄",category:"正餐",type:"小面",area:"南岸区",time:"07:00-15:00",la:true},
+{name:"黔江鸡杂",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"饭江湖",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"吃重庆",category:"正餐",type:"江湖菜",area:"江北区",time:"10:00-22:00",la:true},
+{name:"晓彭肥肠鸡",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"老院子肥肠鸡",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-21:00",la:true},
+{name:"南坪火锅一条街",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-02:00",la:true},
+{name:"南山火锅一条街",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-02:00",la:true},
+{name:"鲜龙井火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-23:00",la:true},
+{name:"巴倒烫火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-02:00",la:true},
+{name:"大队长火锅",category:"正餐",type:"火锅",area:"全市",time:"10:00-22:00",la:true},
+{name:"怒火八零火锅",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"楠火锅",category:"正餐",type:"火锅",area:"渝中区",time:"11:00-23:00",la:true},
+{name:"朱光玉火锅馆",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"后火锅",category:"正餐",type:"火锅",area:"渝中区",time:"11:00-02:00",la:true},
+{name:"洋河村婷妹火锅",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"叁梯步火锅",category:"正餐",type:"火锅",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"石灰市李串串",category:"正餐",type:"串串",area:"渝中区",time:"10:00-23:00",la:true},
+{name:"山城老堂口",category:"正餐",type:"串串",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"何王氏串串",category:"正餐",type:"串串",area:"江北区",time:"10:00-23:00",la:true},
+{name:"袁师傅串串",category:"正餐",type:"串串",area:"南岸区",time:"10:00-23:00",la:true},
+{name:"lechuan",category:"正餐",type:"串串",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"守柴炉烤鸭",category:"正餐",type:"川菜",area:"全市",time:"10:00-21:00",la:true},
+{name:"丘二馆",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-21:00"},
+{name:"邮亭鲫鱼",category:"正餐",type:"江湖菜",area:"大渡口区",time:"10:00-22:00",la:true},
+{name:"老城区不太好",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"纯阳老酒馆",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"秋丘",category:"正餐",type:"川菜",area:"江北区",time:"10:00-22:00",la:true},
+{name:"老四川",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00"},
+{name:"月半",category:"正餐",type:"川菜",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"兴德福",category:"正餐",type:"川菜",area:"南岸区",time:"10:00-21:00"},
+{name:"谊 capit",category:"正餐",type:"川菜",area:"江北区",time:"10:00-22:00"},
+{name:"大渡口特色红烧兔",category:"正餐",type:"江湖菜",area:"大渡口区",time:"10:00-22:00"},
+{name:"老猫面庄",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00"},
+{name:"温馨面庄",category:"正餐",type:"小面",area:"沙坪坝区",time:"07:00-15:00"},
+{name:"开水面庄",category:"正餐",type:"小面",area:"渝北区",time:"07:00-15:00"},
+{name:"巷巷面",category:"正餐",type:"小面",area:"江北区",time:"07:00-15:00"},
+{name:"大众面庄",category:"正餐",type:"小面",area:"九龙坡区",time:"07:00-15:00"},
+{name:"老盐边米线",category:"正餐",type:"米线",area:"渝中区",time:"10:00-22:00"},
+{name:"金三泉米线",category:"正餐",type:"米线",area:"江北区",time:"10:00-22:00"},
+{name:"李米线",category:"正餐",type:"米线",area:"南岸区",time:"10:00-22:00"},
+{name:"肖氏米线",category:"正餐",type:"米线",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"砂锅米线",category:"正餐",type:"米线",area:"九龙坡区",time:"10:00-22:00"},
+{name:"万县面馆",category:"正餐",type:"小面",area:"万州区",time:"07:00-15:00"},
+{name:"渣渣米线",category:"正餐",type:"米线",area:"渝北区",time:"10:00-21:00"},
+{name:"桂花园面庄",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00"},
+{name:"陈祖面庄",category:"正餐",type:"小面",area:"沙坪坝区",time:"07:00-15:00"},
+{name:"李子坝梁山鸡(总店)",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-21:00"},
+{name:"壶灶江湖菜",category:"正餐",type:"江湖菜",area:"江北区",time:"11:00-22:00"},
+{name:"马甲江湖菜",category:"正餐",type:"江湖菜",area:"南岸区",time:"11:00-22:00"},
+{name:"土碗香",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"一只酸奶牛(总店)",category:"小吃",type:"奶茶",area:"渝中区",time:"10:00-22:00"},
+{name:"书亦烧仙草",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"茶百道",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"古茗",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"沪上阿姨",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"蜜雪冰城",category:"小吃",type:"奶茶",area:"全市",time:"09:00-23:00"},
+{name:"益禾堂",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"霸王茶姬",category:"小吃",type:"奶茶",area:"全市",time:"10:00-22:00"},
+{name:"茶悦悦",category:"小吃",type:"奶茶",area:"江北区",time:"10:00-22:00"},
+{name:"KOI",category:"小吃",type:"奶茶",area:"渝中区",time:"10:00-22:00"},
+{name:"喜茶",category:"小吃",type:"奶茶",area:"江北区",time:"10:00-22:00"},
+{name:"奈雪の茶",category:"小吃",type:"奶茶",area:"渝中区",time:"10:00-22:00"},
+{name:"乐乐茶",category:"小吃",type:"奶茶",area:"江北区",time:"10:00-22:00"},
+{name:"百分茶",category:"小吃",type:"奶茶",area:"南岸区",time:"10:00-22:00"},
+{name:"雅克雅思",category:"小吃",type:"奶茶",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"马伍旺饮料厂",category:"小吃",type:"奶茶",area:"江北区",time:"10:00-23:00"},
+{name:"星巴克",category:"甜点",type:"咖啡店",area:"全市",time:"07:00-22:00"},
+{name:"瑞幸咖啡",category:"甜点",type:"咖啡店",area:"全市",time:"07:00-20:00"},
+{name:"幸运咖",category:"甜点",type:"咖啡店",area:"全市",time:"07:00-21:00"},
+{name:"Manner",category:"甜点",type:"咖啡店",area:"江北区",time:"08:00-20:00"},
+{name:"M Stand",category:"甜点",type:"咖啡店",area:"渝中区",time:"10:00-22:00"},
+{name:"太平洋咖啡",category:"甜点",type:"咖啡店",area:"江北区",time:"08:00-21:00"},
+{name:"Seesaw",category:"甜点",type:"咖啡店",area:"渝中区",time:"10:00-22:00"},
+{name:"代数学家",category:"甜点",type:"咖啡店",area:"南岸区",time:"10:00-22:00"},
+{name:"%Arabica",category:"甜点",type:"咖啡店",area:"江北区",time:"10:00-22:00"},
+{name:"皮爷咖啡",category:"甜点",type:"咖啡店",area:"渝中区",time:"10:00-22:00"},
+{name:"KOF",category:"甜点",type:"咖啡店",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"巴黎甜甜",category:"甜点",type:"甜品店",area:"江北区",time:"10:00-22:00"},
+{name:"好利来",category:"甜点",type:"甜品店",area:"全市",time:"09:00-22:00"},
+{name:"元祖",category:"甜点",type:"甜品店",area:"全市",time:"09:00-21:00"},
+{name:"味多美",category:"甜点",type:"甜品店",area:"全市",time:"08:00-22:00"},
+{name:"BreadTalk",category:"甜点",type:"甜品店",area:"江北区",time:"09:00-22:00"},
+{name:"DQ",category:"甜点",type:"甜品店",area:"全市",time:"10:00-22:00"},
+{name:"哈根达斯",category:"甜点",type:"甜品店",area:"江北区",time:"10:00-22:00"},
+{name:"Godiva",category:"甜点",type:"甜品店",area:"渝中区",time:"10:00-22:00"},
+{name:"GODIVA",category:"甜点",type:"甜品店",area:"江北区",time:"10:00-22:00"},
+{name:"满记甜品",category:"甜点",type:"甜品店",area:"江北区",time:"10:00-22:00"},
+{name:"许留山",category:"甜点",type:"甜品店",area:"渝中区",time:"10:00-22:00"},
+{name:"鲜芋仙",category:"甜点",type:"甜品店",area:"南岸区",time:"10:00-22:00"},
+{name:"米芝莲",category:"甜点",type:"甜品店",area:"江北区",time:"10:00-22:00"},
+{name:"五条人糖水铺",category:"甜点",type:"甜品店",area:"渝中区",time:"10:00-22:00"},
+{name:"赵记传承",category:"甜点",type:"甜品店",area:"沙坪坝区",time:"10:00-22:00"},
+{name:"悸动烧仙草",category:"甜点",type:"甜品店",area:"全市",time:"10:00-22:00"},
+{name:"回头米线(大渡口店)",category:"正餐",type:"米线",area:"大渡口区",time:"10:00-21:00"},
+{name:"回头米线(巴南店)",category:"正餐",type:"米线",area:"巴南区",time:"10:00-21:00"},
+{name:"石灰市烧菜火锅",category:"正餐",type:"火锅",area:"渝中区",time:"11:00-23:00",la:true},
+{name:"莲姐火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-23:00",la:true},
+{name:"年白火锅",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"渝大狮老火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-23:00",la:true},
+{name:"咖咖火锅",category:"正餐",type:"火锅",area:"渝中区",time:"11:00-23:00",la:true},
+{name:"五里关火锅",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"蓉味老火锅",category:"正餐",type:"火锅",area:"沙坪坝区",time:"11:00-22:00",la:true},
+{name:"储奇门老火锅",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-23:00",la:true},
+{name:"巴将军火锅",category:"正餐",type:"火锅",area:"渝中区",time:"10:00-22:00"},
+{name:"苏姐老火锅",category:"正餐",type:"火锅",area:"南岸区",time:"11:00-23:00",la:true},
+{name:"大虎火锅",category:"正餐",type:"火锅",area:"江北区",time:"11:00-23:00",la:true},
+{name:"江二娃串串",category:"正餐",type:"串串",area:"渝中区",time:"10:00-23:00",la:true},
+{name:"勿相忘串串",category:"正餐",type:"串串",area:"江北区",time:"10:00-23:00",la:true},
+{name:"班长大侠串串",category:"正餐",type:"串串",area:"南岸区",time:"10:00-23:00",la:true},
+{name:"牛香阁串串",category:"正餐",type:"串串",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"拐子自助串串",category:"正餐",type:"串串",area:"渝北区",time:"11:00-22:00",la:true},
+{name:"老实惠烧烤",category:"正餐",type:"烧烤",area:"南岸区",time:"18:00-02:00",la:true},
+{name:"三国烤肉",category:"正餐",type:"烤肉",area:"渝中区",time:"11:00-22:00",la:true},
+{name:"黑牛黑猪烤肉",category:"正餐",type:"烤肉",area:"江北区",time:"11:00-22:00",la:true},
+{name:"牛角烧肉",category:"正餐",type:"烤肉",area:"渝中区",time:"11:00-22:00"},
+{name:"很高兴遇见你",category:"正餐",type:"融合菜",area:"江北区",time:"11:00-21:00"},
+{name:"山城外",category:"正餐",type:"江湖菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"饭醉集团",category:"正餐",type:"江湖菜",area:"江北区",time:"11:00-22:00",la:true},
+{name:"王缸钵老灶",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-21:00",la:true},
+{name:"老甘家小龙虾",category:"正餐",type:"江湖菜",area:"渝北区",time:"17:00-02:00",la:true},
+{name:"纯阳老酒馆",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"秋丘",category:"正餐",type:"川菜",area:"江北区",time:"10:00-22:00",la:true},
+{name:"老四川",category:"正餐",type:"川菜",area:"渝中区",time:"10:00-22:00"},
+{name:"月半",category:"正餐",type:"川菜",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"兴德福",category:"正餐",type:"川菜",area:"南岸区",time:"10:00-21:00"},
+{name:"谊 capit",category:"正餐",type:"川菜",area:"江北区",time:"10:00-22:00"},
+{name:"人和水上飘",category:"正餐",type:"川菜",area:"渝北区",time:"10:00-21:00"},
+{name:"陈有良尖椒鸡",category:"正餐",type:"江湖菜",area:"渝北区",time:"10:00-22:00",la:true},
+{name:"童记土鳝鱼",category:"正餐",type:"江湖菜",area:"南岸区",time:"10:00-22:00",la:true},
+{name:"李老幺江湖菜",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"梯坎豆花",category:"正餐",type:"小吃",area:"渝中区",time:"09:00-21:00"},
+{name:"易羊肉汤",category:"正餐",type:"汤锅",area:"渝中区",time:"10:00-22:00"},
+{name:"老北京涮羊肉",category:"正餐",type:"火锅",area:"江北区",time:"11:00-22:00"},
+{name:"潮汕牛肉火锅",category:"正餐",type:"火锅",area:"全市",time:"11:00-22:00"},
+{name:"椰子鸡",category:"正餐",type:"火锅",area:"江北区",time:"11:00-22:00"},
+{name:"酸菜鱼",category:"正餐",type:"川菜",area:"全市",time:"10:00-22:00",la:true},
+{name:"太安鱼",category:"正餐",type:"江湖菜",area:"渝北区",time:"10:00-22:00",la:true},
+{name:"水煮鱼",category:"正餐",type:"江湖菜",area:"全市",time:"10:00-22:00",la:true},
+{name:"来凤鱼",category:"正餐",type:"江湖菜",area:"璧山区",time:"10:00-22:00",la:true},
+{name:"璧山兔",category:"正餐",type:"江湖菜",area:"璧山区",time:"10:00-22:00",la:true},
+{name:"邮亭鲫鱼",category:"正餐",type:"江湖菜",area:"大渡口区",time:"10:00-22:00",la:true},
+{name:"歌乐山辣子鸡",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"南山泉水鸡",category:"正餐",type:"江湖菜",area:"南岸区",time:"10:00-22:00",la:true},
+{name:"乌江鱼",category:"正餐",type:"江湖菜",area:"彭水县",time:"10:00-22:00",la:true},
+{name:"万州烤鱼",category:"正餐",type:"江湖菜",area:"万州区",time:"10:00-22:00",la:true},
+{name:"巫山烤鱼",category:"正餐",type:"江湖菜",area:"巫山县",time:"10:00-22:00",la:true},
+{name:"黔江鸡杂",category:"正餐",type:"江湖菜",area:"沙坪坝区",time:"10:00-22:00",la:true},
+{name:"罗非鱼",category:"正餐",type:"江湖菜",area:"全市",time:"10:00-22:00",la:true},
+{name:"胖妹面庄(两路口)",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"花市碗杂面(两路口)",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"聚园面馆",category:"正餐",type:"小面",area:"渝中区",time:"07:00-15:00",la:true},
+{name:"大渡口面庄",category:"正餐",type:"小面",area:"大渡口区",time:"07:00-15:00",la:true},
+{name:"人和面庄",category:"正餐",type:"小面",area:"渝北区",time:"07:00-15:00",la:true},
+{name:"南坪面庄",category:"正餐",type:"小面",area:"南岸区",time:"07:00-15:00",la:true},
+{name:"弹子石面庄",category:"正餐",type:"小面",area:"南岸区",time:"07:00-15:00",la:true},
+{name:"李米线(南坪)",category:"正餐",type:"米线",area:"南岸区",time:"10:00-22:00",la:true},
+{name:"老成都米线",category:"正餐",type:"米线",area:"江北区",time:"10:00-22:00",la:true},
+{name:"遵义虾子羊肉粉",category:"正餐",type:"米线",area:"渝中区",time:"10:00-22:00",la:true},
+{name:"凯里酸汤鱼粉",category:"正餐",type:"米线",area:"南岸区",time:"10:00-22:00",la:true},
+{name:"湖南米粉",category:"正餐",type:"米线",area:"江北区",time:"10:00-22:00",la:true},
+{name:"老麻抄手",category:"正餐",type:"小吃",area:"全市",time:"10:00-22:00",la:true},
+{name:"磁场吧",category:"夜酒",type:"夜酒",area:"江北区",time:"18:00-02:00"},
+{name:"苏荷酒吧",category:"夜酒",type:"夜酒",area:"渝中区",time:"20:00-03:00"},
+{name:"Space Plus",category:"夜酒",type:"夜酒",area:"渝中区",time:"20:00-03:00"},
+{name:"本色酒吧",category:"夜酒",type:"夜酒",area:"江北区",time:"20:00-03:00"},
+{name:"MK KTV",category:"夜酒",type:"夜酒",area:"全市",time:"12:00-02:00"},
+{name:"好乐迪",category:"夜酒",type:"夜酒",area:"全市",time:"12:00-02:00"},
+{name:"唱吧",category:"夜酒",type:"夜酒",area:"全市",time:"12:00-02:00"}
+];
+
+let currentFilter='all';
+let restaurants=[...allRestaurants];
+let isSpinning=false;
+let rollingInterval=null;
+let autoStopTimer=null;
+let initialized=false;
+
+// 音效系统
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playClickSound(){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.frequency.value = 800;
+  osc.type = 'square';
+  gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.1);
+}
+
+function playWinSound(){
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = freq;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime + i*0.1);
+    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i*0.1 + 0.3);
+    osc.start(audioCtx.currentTime + i*0.1);
+    osc.stop(audioCtx.currentTime + i*0.1 + 0.3);
+  });
+}
+
+function playTickSound(){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.frequency.value = 1200;
+  osc.type = 'sine';
+  gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.05);
+}
+
+const resultName=document.getElementById('resultName');
+const resultInfo=document.getElementById('resultInfo');
+const question=document.getElementById('question');
+const mainBtn=document.getElementById('mainBtn');
+const filterPopup=document.getElementById('filterPopup');
+const filterTag=document.getElementById('filterTag');
+const titleText=document.getElementById('titleText');
+
+function getRandomRestaurant(){return restaurants[Math.floor(Math.random()*restaurants.length)];}
+
+function createConfetti(){
+  const colors=['#e94560','#ffd700','#00ff88','#00ffff','#ff8800','#8800ff'];
+  for(let i=0;i<30;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*2+2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+function toggleFilter(){filterPopup.classList.toggle('show');}
+
+function setFilter(filter){
+  currentFilter=filter;
+  document.querySelectorAll('.filter-option').forEach(o=>o.classList.remove('active'));
+  document.querySelector('[data-filter="'+filter+'"]').classList.add('active');
+  filterPopup.classList.remove('show');
+  if(filter==='all'){restaurants=[...allRestaurants];filterTag.classList.remove('show');titleText.textContent='今天吃什么';}
+  else{restaurants=allRestaurants.filter(r=>r.category===filter);filterTag.textContent=filter;filterTag.classList.add('show');titleText.textContent='今天吃什么';}
+  resetGame();
+}
+
+function startSpinning(){
+  playClickSound();
+  initialized=true;
+  if(isSpinning||restaurants.length===0)return;
+  isSpinning=true;
+  mainBtn.disabled=true;
+  question.textContent="那就吃";
+  resultInfo.innerHTML="";
+  resultName.classList.add('spinning');
+  let counter=0;
+  rollingInterval=setInterval(()=>{const r=getRandomRestaurant();resultName.textContent=r.name+(r.la?" 🌶️":"");playTickSound();counter++;if(counter>35){clearInterval(rollingInterval);stopSpinning();}},80);
+  autoStopTimer=setTimeout(()=>{if(isSpinning){clearInterval(rollingInterval);stopSpinning();}},3000);
+}
+
+function stopSpinning(){
+  isSpinning=false;
+  mainBtn.disabled=false;
+  if(autoStopTimer){clearTimeout(autoStopTimer);autoStopTimer=null;}
+  resultName.classList.remove('spinning');
+  const winner=getRandomRestaurant();
+  resultName.textContent=winner.name+(winner.la?" 🌶️":"");
+  question.textContent="决定了！今天就吃：";
+  resultInfo.innerHTML="📍 <span>"+(winner.address||winner.area)+"</span><br>⏰ <span>"+winner.time+"</span><br>🏷️ <span>"+winner.type+"</span>";
+  createConfetti();
+  playWinSound();
+}
+
+function resetGame(){
+  if(rollingInterval)clearInterval(rollingInterval);
+  if(autoStopTimer)clearTimeout(autoStopTimer);
+  isSpinning=false;
+  mainBtn.disabled=false;
+  question.textContent="🤔今天吃什么呢？";
+  resultName.textContent="";
+  resultName.classList.remove('spinning');
+  resultInfo.innerHTML="";
+}
+
+let idx=0;
+setInterval(()=>{if(initialized&&!isSpinning&&!resultName.textContent&&restaurants.length){resultName.textContent=restaurants[idx].name;idx=(idx+1)%restaurants.length;}},1500);
+</script>
+</body>
+</html>
